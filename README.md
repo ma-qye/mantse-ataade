@@ -1,6 +1,6 @@
 # Mantsɛ Ataade
 
-A 3D tailoring studio for phone and laptop: practise on clients, learn one skill at a time, cut for real people and run the business side.
+A fashion house on a phone and laptop: design on 3D mannequins, practise sewing, look up construction, cut for real people, present finished garments and run the boutique.
 
 Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1HkYMQs
 
@@ -9,19 +9,32 @@ Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1H
 | File | What it does |
 | --- | --- |
 | `index.html` | The page and all its styling |
-| `app.js` | Screens, the sewing game, scoring, lessons, cutting guide and business tools |
-| `body3d.js` | The 3D people, the garments built from pattern numbers, and the tape measure |
-| `a/` | Body shapes, skins, hair and shoes |
-| `a/looks/` | Pictures of the sample looks |
-| `thumb.jpg` | Preview picture |
-| `tools/build_bodies.py` | Rebuilds the files in `a/` from the original body data |
+| `app.js` | Every screen: house, design studio, models, presenting, library, practice game, lessons, cutting guide, boutique |
+| `body3d.js` | The 3D people, their measurements and poses, the garments, and the cloth simulation |
+| `a/people.json`, `a/core.wasm`, `a/p/` | Body shapes: shared parts, then one file per person |
+| `a/s/`, `a/h/` | Skins, eyes, shoes and hair |
+| `a/c/` | Cloth: `_p` is the photograph, the plain name is the tile put on garments |
+| `a/e/` | Editorial pictures and settings |
+| `a/d/` | Construction drawings |
+| `a/v/` | Short films and stills of the photographed models |
+| `a/looks/` | Pictures of the starter designs and the 3D models |
+| `tools/build_people.py` | Rebuilds the bodies from the MakeHuman data |
+| `tools/build_media.py` | Rebuilds cloth, pictures, drawings and films from the original asset folder |
+| `tools/shoot.py` | Photographs the starter designs and models again after a change to the 3D side |
 | `claude-artifact.json` | Settings the live app needs when it is updated on Claude |
+
+## Three separate ways of showing a garment
+
+1. **3D models** (`body3d.js`): adjustable bodies for measuring, fitting and design. Each measurement moves only its own part of the body.
+2. **Photographed models** (`a/v`, `a/e`): for finished pictures. The app does not generate photographs. It places his own photos in layouts, or gives instructions for an outside image app.
+3. **Drape test**: a quick cloth simulation for comparing fabrics. It is not a measured simulation. For that, the app saves a zip with the body (OBJ, centimetres) and, for the loose dress and kaftan, pattern pieces (DXF, inches) for CLO 3D or Marvelous Designer. The files pass a DXF checker but have not been opened in CLO 3D.
 
 ## Good to know
 
-- GitHub holds the app itself. Anything typed or saved inside the live app stays in the live app and is not copied here.
-- The parts that ask Claude, read aloud or save data work only on the Claude link. Opened anywhere else, those parts will not run.
-- People, skins and hair come from MakeHuman, which is free to use (CC0).
+- GitHub holds the app itself. Anything saved inside the live app stays there and is not copied here.
+- The parts that ask Claude, read aloud, save files or keep data work only on the Claude link.
+- Bodies, skins and hair come from MakeHuman, which is free to use (CC0). Pictures, cloths, drawings and films in `a/c`, `a/e`, `a/d` and `a/v` were supplied by the owner.
+- Saved orders, pieces, practice scores and prices from earlier versions still open. Keep their names (`sewstudio1`, `mants3-store`, `orders`, `pieces`, `designs`, `enquiries`).
 
 ## For whoever updates it next (including Claude)
 

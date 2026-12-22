@@ -3,6 +3,16 @@
   "url": "https://claude.ai/artifact/5UMRzyJjm26f6rH1HkYMQs",
   "title": "Mantsɛ Ataade",
   "contract": "0.2.111",
-  "capabilities": { "assets": {}, "db": {}, "desktop": {}, "sample": { "images": true }, "tts": {}, "user": {} },
-  "synced_from_version": "1797924129-139c"
+  "capabilities": {
+    "assets": {},
+    "db": {},
+    "desktop": {},
+    "sample": {
+      "images": true
+    },
+    "tts": {},
+    "user": {},
+    "downloads": {}
+  },
+  "synced_from_version": "1797951093-fcaa"
 }
