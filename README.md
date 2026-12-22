@@ -20,6 +20,7 @@ Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1H
 | `a/looks/` | Pictures of the starter designs and the 3D models |
 | `tools/build_people.py` | Rebuilds the bodies from the MakeHuman data |
 | `tools/build_media.py` | Rebuilds cloth, pictures, drawings and films from the original asset folder |
+| `tools/build_pictures.py` | Turns the enlarged originals (Real-ESRGAN, 2x) into the silk backdrops, looks, settings and cloth photographs. Run it after `build_media.py` |
 | `tools/shoot.py` | Photographs the starter designs and models again after a change to the 3D side |
 | `claude-artifact.json` | Settings the live app needs when it is updated on Claude |
 
@@ -28,6 +29,13 @@ Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1H
 1. **3D models** (`body3d.js`): adjustable bodies for measuring, fitting and design. Each measurement moves only its own part of the body.
 2. **Photographed models** (`a/v`, `a/e`): for finished pictures. The app does not generate photographs. It places his own photos in layouts, or gives instructions for an outside image app.
 3. **Drape test**: a quick cloth simulation for comparing fabrics. It is not a measured simulation. For that, the app saves a zip with the body (OBJ, centimetres) and, for the loose dress and kaftan, pattern pieces (DXF, inches) for CLO 3D or Marvelous Designer. The files pass a DXF checker but have not been opened in CLO 3D.
+
+## The workroom and the look
+
+- **Live cutting** (`trace()` in `app.js`): shears follow the finger; each part of the line is marked right, drifting or wrong, then judged by hem, side, armhole, shoulder and neck.
+- **Live sewing** (`run()`, `machine()`): hold to sew, slide to steer, choose the seam and speed. The finished seam is laid flat with its mistakes in colour.
+- **Models** (`Body3D.motion`): `idle` turns the head and lets cloth swing, `run` walks the runway. Finishes are in `FIN`: chrome, black, gold, white, bronze, plus natural skin.
+- **Light and dark**: follows the phone until he taps the sun or moon. Colours are variables at the top of `index.html`.
 
 ## Good to know
 
