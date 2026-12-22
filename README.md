@@ -42,7 +42,7 @@ The app opens at https://ma-qye.github.io/mantse-ataade/ (the `gh-pages` branch)
 - **How the models stand** (`POSE`, `hang()` and `armRoom()` in `body3d.js`): arms hang at the sides, palms in, and open just enough to clear the clothes each model is wearing. Fingers are relaxed in `restHands()`.
 - **Background**: a plain lit wall by default, so the clothes stand out. Silk and the photographed rooms are choices.
 - **Show me how**: the first time he opens cutting or sewing, a finger shows the movement, then hands over. The machine starts on Slow.
-- **Cheering** (`Cheer`): applause, confetti and a spoken well done for good work, a kind word when it goes wrong. The voice in `a/y/` is a real person's and must not be copied or reused. It can be switched off in the music menu.
+- **Cheering** (`Cheer`): applause, confetti and a spoken well done for good work, a kind word when it goes wrong. The voice in `a/y/` is a real person's and must not be copied or reused. It can be switched off in the music menu. `well.mp3` and `hail.mp3` are her own recordings.
 - **Music** (`Mus`, `MUSIC` in `app.js`): starts at the first tap, because phones block sound before that. His choice is remembered.
 - **Light and dark**: follows the phone until he taps the sun or moon. Colours are variables at the top of `index.html`.
 
