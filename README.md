@@ -17,10 +17,12 @@ Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1H
 | `a/e/` | Editorial pictures and settings |
 | `a/d/` | Construction drawings |
 | `a/v/` | Short films and stills of the photographed models |
+| `a/m/` | Three quiet pieces of music, written for the app |
 | `a/looks/` | Pictures of the starter designs and the 3D models |
 | `tools/build_people.py` | Rebuilds the bodies from the MakeHuman data |
 | `tools/build_media.py` | Rebuilds cloth, pictures, drawings and films from the original asset folder |
 | `tools/build_pictures.py` | Turns the enlarged originals (Real-ESRGAN, 2x) into the silk backdrops, looks, settings and cloth photographs. Run it after `build_media.py` |
+| `tools/build_wall.py`, `tools/build_music.py` | Make the plain studio wall and the music |
 | `tools/shoot.py` | Photographs the starter designs and models again after a change to the 3D side |
 | `claude-artifact.json` | Settings the live app needs when it is updated on Claude |
 
@@ -35,12 +37,17 @@ Private project. The live app is at https://claude.ai/artifact/5UMRzyJjm26f6rH1H
 - **Live cutting** (`trace()` in `app.js`): shears follow the finger; each part of the line is marked right, drifting or wrong, then judged by hem, side, armhole, shoulder and neck.
 - **Live sewing** (`run()`, `machine()`): hold to sew, slide to steer, choose the seam and speed. The finished seam is laid flat with its mistakes in colour.
 - **Models** (`Body3D.motion`): `idle` turns the head and lets cloth swing, `run` walks the runway. Finishes are in `FIN`: chrome, black, gold, white, bronze, plus natural skin.
+- **How the models stand** (`POSE`, `hang()` and `armRoom()` in `body3d.js`): arms hang at the sides, palms in, and open just enough to clear the clothes each model is wearing. Fingers are relaxed in `restHands()`.
+- **Background**: a plain lit wall by default, so the clothes stand out. Silk and the photographed rooms are choices.
+- **Show me how**: the first time he opens cutting or sewing, a finger shows the movement, then hands over. The machine starts on Slow.
+- **Music** (`Mus`, `MUSIC` in `app.js`): starts at the first tap, because phones block sound before that. His choice is remembered.
 - **Light and dark**: follows the phone until he taps the sun or moon. Colours are variables at the top of `index.html`.
 
 ## Good to know
 
 - GitHub holds the app itself. Anything saved inside the live app stays there and is not copied here.
 - The parts that ask Claude, read aloud, save files or keep data work only on the Claude link.
+- Music was written for this app and played on recorded instruments: Salamander Grand Piano by Alexander Holm, and the tonejs-instruments collection, both CC BY 3.0. Keep the credit in the music menu.
 - Bodies, skins and hair come from MakeHuman, which is free to use (CC0). Pictures, cloths, drawings and films in `a/c`, `a/e`, `a/d` and `a/v` were supplied by the owner.
 - Saved orders, pieces, practice scores and prices from earlier versions still open. Keep their names (`sewstudio1`, `mants3-store`, `orders`, `pieces`, `designs`, `enquiries`).
 
