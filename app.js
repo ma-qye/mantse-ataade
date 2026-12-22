@@ -211,7 +211,7 @@ const Snd=(()=>{let c=null,mo=null,on=1;try{on=localStorage.getItem('mants3-snd'
   motor(v){if(v>0&&wake()&&!mo){const o=c.createOscillator(),l=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=60;l.type='lowpass';l.frequency.value=320;g.gain.value=0;o.connect(l).connect(g).connect(c.destination);o.start();mo={o,g,l}}if(mo&&c){const t=c.currentTime;mo.g.gain.setTargetAtTime(v>0?.018+.03*v:0,t,.06);mo.o.frequency.setTargetAtTime(52+v*70,t,.08);mo.l.frequency.setTargetAtTime(240+v*420,t,.08)}},
   right(){tone(660,0,.5,.07);tone(990,.11,.7,.06)},wrong(){tone(196,0,.28,.08)}}})();
 /* ---------- cheering him on: applause and confetti when it goes well, a kind word when it doesn't ---------- */
-const Cheer=(()=>{const B={},say={2:['well','proud','lovely','wow1','wow2'],1:['yes1','yes2','yes3','better','close'],0:['slow','can']},last={};let on=1;try{on=localStorage.getItem('mants3-cheer')!='0'?1:0}catch(e){}
+const Cheer=(()=>{const B={},say={2:['well','hail','proud','lovely','wow1','wow2'],1:['yes1','yes2','yes3','better','close'],0:['slow','can']},last={};let on=1;try{on=localStorage.getItem('mants3-cheer')!='0'?1:0}catch(e){}
  const load=k=>B[k]=B[k]||fetch('a/y/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{const c=Snd.ctx();c?c.decodeAudioData(b,ok,no):no()})).catch(()=>{delete B[k]});
  const ready=()=>{if(on&&Snd.ctx())for(const k of['clapbig','clapsmall',...say[2],...say[1],...say[0],'laugh'])load(k)};
  const play=async(k,at=0,g=1)=>{const c=Snd.ctx(),t=c&&c.currentTime+at,b=await load(k);if(!b||!c||!on)return;const s=c.createBufferSource(),a=c.createGain();s.buffer=b;a.gain.value=g;s.connect(a).connect(c.destination);s.start(Math.max(t,c.currentTime))};
