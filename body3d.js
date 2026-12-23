@@ -292,7 +292,7 @@ function look(nod,turn,tilt){const R=T&&T.rig;if(!R)return;const V=R.V,g=man.gn,
 /* the polished floor of the runway: the same model again, upside down and faint */
 function mirror(){for(const m of T.mir.children)m.material.dispose();T.mir.clear();for(const c of T.root.children){const m=c.material.clone(),x=new THREE.Mesh(c.geometry,m);m.transparent=true;m.opacity=.16;m.depthTest=true;x.renderOrder=-1;x.matrixAutoUpdate=false;x.matrix=c.matrix;x.frustumCulled=false;T.mir.add(x)}}
 /* idle: stands on the plinth and looks about. walk: on the spot. run: comes down the runway, turns, goes back, then asks for the next look */
-function motion(mode,next){const m=T.mo;m.next=next||null;if(m.mode==mode)return;const was=m.mode;m.mode=mode;m.t=0;T.pod.visible=mode!='run';T.blob.visible=mode!='run';if(mode=='run'){mirror();T.root.position.z=T.mir.position.z=ZA;T.yaw=T.py=0}else{for(const x of T.mir.children)x.material.dispose();T.mir.clear();T.root.position.z=0;if(was=='run')T.yaw=T.py=-.3}}
+function motion(mode,next){const m=T.mo;m.next=next||null;if(m.mode==mode)return;const was=m.mode;m.mode=mode;m.t=0;T.pod.visible=mode!='run'&&!T.nopod;T.blob.visible=mode!='run';if(mode=='run'){mirror();T.root.position.z=T.mir.position.z=ZA;T.yaw=T.py=0}else{for(const x of T.mir.children)x.material.dispose();T.mir.clear();T.root.position.z=0;if(was=='run')T.yaw=T.py=-.3}}
 const ZA=-250,ZB=4;
 function live(dt){if(!T||!T.rig)return false;dt=Math.min(.05,dt);const m=T.mo;m.t+=dt;if(m.mode=='run'&&!T.mir.children.length&&T.root.children.length)mirror();let want=0,vz=0;
  if(m.mode=='walk'){want=1;vz=26}
